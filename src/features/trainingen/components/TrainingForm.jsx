@@ -77,6 +77,7 @@ const defaultFormData = {
     locationId: "",
     trainerId: "",
     adminOverrideAllowed: false,
+    evaluationDeliveryPreference: "AFTER_EMAIL",
 
     competencyFirstAidEmergency: true,
     competencyFirstAidNonEmergency: true,
@@ -145,6 +146,7 @@ function TrainingForm({
             locationId: initialValues.locationId ? String(initialValues.locationId) : "",
             trainerId: initialValues.trainerId ? String(initialValues.trainerId) : "",
             adminOverrideAllowed: Boolean(initialValues.adminOverrideAllowed),
+            evaluationDeliveryPreference: initialValues.evaluationDeliveryPreference || "AFTER_EMAIL",
 
             competencyFirstAidEmergency: Boolean(initialValues.competencyFirstAidEmergency),
             competencyFirstAidNonEmergency: Boolean(initialValues.competencyFirstAidNonEmergency),
@@ -591,6 +593,27 @@ function TrainingForm({
                     )}
                 </div>
                 )}
+
+                <div className="training-form__field training-form__field--half">
+                    <label htmlFor="evaluationDeliveryPreference">
+                        <ShieldCheck aria-hidden="true" />
+                        Evaluatie na afloop
+                    </label>
+                    <select
+                        id="evaluationDeliveryPreference"
+                        name="evaluationDeliveryPreference"
+                        value={formData.evaluationDeliveryPreference}
+                        onChange={handleChange}
+                        disabled={loading}
+                    >
+                        <option value="DIRECT_ON_LOCATION">Direct op locatie</option>
+                        <option value="AFTER_EMAIL">Achteraf per e-mail</option>
+                        <option value="DIRECT_AND_EMAIL">Direct én per e-mail</option>
+                    </select>
+                    <small className="training-form__hint">
+                        Bepaal hoe deelnemers de evaluatie ontvangen na deze training.
+                    </small>
+                </div>
 
                 {formData.category === "BHV" && (
                     <>

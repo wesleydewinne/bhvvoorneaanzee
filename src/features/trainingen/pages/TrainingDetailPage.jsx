@@ -176,6 +176,14 @@ function TrainingDetailPage() {
             });
 
             await loadTraining();
+            if (
+                statusValue === "COMPLETED" &&
+                ["DIRECT_ON_LOCATION", "DIRECT_AND_EMAIL"].includes(
+                    training?.evaluationDeliveryPreference
+                )
+            ) {
+                navigate(`/admin/evaluations/${id}/qr`);
+            }
         } catch (err) {
             console.error("Fout bij wijzigen status:", err);
             setError(getBackendMessage(err, "Kon status niet wijzigen."));

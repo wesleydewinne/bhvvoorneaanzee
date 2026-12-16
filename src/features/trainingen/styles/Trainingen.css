@@ -22,6 +22,13 @@
     margin: 0;
 }
 
+@media (min-width: 1400px) {
+    .trainingen-page:has(.training-form) {
+        max-width: 176rem;
+        margin-inline: auto;
+    }
+}
+
 
 /* =========================================
    PAGE HEADER
