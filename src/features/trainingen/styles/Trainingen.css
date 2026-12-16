@@ -188,8 +188,8 @@
 
 .training-form__grid {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 1.1rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.6rem;
     width: 100%;
     min-width: 0;
     max-width: 100%;
@@ -201,6 +201,77 @@
 
 .training-form__field--third {
     grid-column: span 2;
+}
+
+.training-form__block {
+    min-width: 0;
+    padding: 1.6rem;
+    border: 0.1rem solid #e4e7ec;
+    border-radius: 1.4rem;
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 0.6rem 1.6rem rgba(15, 23, 42, 0.04);
+}
+
+.training-form__block--schedule {
+    grid-column: 1 / -1;
+}
+
+.training-form__block-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+    margin-bottom: 1.4rem;
+}
+
+.training-form__block-header > svg {
+    width: 2rem;
+    height: 2rem;
+    margin-top: 0.15rem;
+    color: var(--dashboard-blue, #2563eb);
+    flex: 0 0 auto;
+}
+
+.training-form__block-header h3 {
+    margin: 0;
+    color: var(--training-heading);
+    font-size: 1.45rem;
+    line-height: 1.25;
+}
+
+.training-form__block-header p {
+    margin: 0.35rem 0 0;
+    color: var(--training-muted);
+    font-size: 1.08rem;
+    line-height: 1.4;
+}
+
+.training-form__block-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.1rem;
+    min-width: 0;
+}
+
+.training-form__block-grid--two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.training-form__schedule-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 30rem));
+    gap: 1.1rem 1.4rem;
+    width: min(100%, 96rem);
+    min-width: 0;
+}
+
+.training-form__block .training-form__field--half,
+.training-form__block .training-form__field--third {
+    grid-column: auto;
+}
+
+.training-form__schedule-grid .training-form__field input,
+.training-form__schedule-grid .training-form__field select {
+    min-height: 4.35rem;
 }
 
 .training-form__field {
@@ -988,6 +1059,22 @@
 @media (max-width: 900px) {
     .training-form__grid {
         grid-template-columns: 1fr;
+    }
+
+    .training-form__block,
+    .training-form__block--schedule {
+        grid-column: 1;
+    }
+
+    .training-form__block-grid--two,
+    .training-form__schedule-grid {
+        grid-template-columns: 1fr;
+        width: 100%;
+    }
+
+    .training-form__block .training-form__field--half,
+    .training-form__block .training-form__field--third {
+        grid-column: auto;
     }
 
     .training-form__field--half,

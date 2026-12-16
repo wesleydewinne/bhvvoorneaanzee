@@ -386,6 +386,40 @@
     color: #0f172a;
 }
 
+.profile-list-item__action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3.8rem;
+    padding: 0.8rem 1.1rem;
+    border: 0.1rem solid #bfdbfe;
+    border-radius: 0.8rem;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.profile-list-item__action:hover {
+    background: #dbeafe;
+}
+
+.profile-list-item__action:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
+.profile-list-item__action svg {
+    width: 1.7rem;
+    height: 1.7rem;
+}
+
+.profile-card__error {
+    margin-top: 1rem;
+    color: #b42318 !important;
+}
+
 /* =========================================
    LOADING / ERROR STATE
 ========================================= */

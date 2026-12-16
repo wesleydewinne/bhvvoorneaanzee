@@ -9,6 +9,7 @@ import {
     Save,
     ShieldCheck,
     UserRound,
+    Award,
 } from "lucide-react";
 import locationService from "@/features/locations/services/locationService.js";
 import userService from "@/features/user-management/services/userService.js";
@@ -77,6 +78,7 @@ const defaultFormData = {
     locationId: "",
     trainerId: "",
     adminOverrideAllowed: false,
+    certificationProvider: "INTERNAL",
     evaluationDeliveryPreference: "AFTER_EMAIL",
 
     competencyFirstAidEmergency: true,
@@ -146,6 +148,7 @@ function TrainingForm({
             locationId: initialValues.locationId ? String(initialValues.locationId) : "",
             trainerId: initialValues.trainerId ? String(initialValues.trainerId) : "",
             adminOverrideAllowed: Boolean(initialValues.adminOverrideAllowed),
+            certificationProvider: initialValues.certificationProvider || "INTERNAL",
             evaluationDeliveryPreference: initialValues.evaluationDeliveryPreference || "AFTER_EMAIL",
 
             competencyFirstAidEmergency: Boolean(initialValues.competencyFirstAidEmergency),
@@ -394,6 +397,15 @@ function TrainingForm({
             {error && <p className="training-form__error">{error}</p>}
 
             <div className="training-form__grid">
+                <section className="training-form__block training-form__block--training">
+                    <div className="training-form__block-header">
+                        <Award aria-hidden="true" />
+                        <div>
+                            <h3>Training</h3>
+                            <p>Kies de soort training en de bijbehorende opleiding.</p>
+                        </div>
+                    </div>
+                    <div className="training-form__block-grid training-form__block-grid--two">
                 <div className="training-form__field training-form__field--half">
                     <label htmlFor="category">
                         <ShieldCheck aria-hidden="true" />
@@ -437,6 +449,18 @@ function TrainingForm({
                     </select>
                 </div>
 
+                    </div>
+                </section>
+
+                <section className="training-form__block training-form__block--schedule">
+                    <div className="training-form__block-header">
+                        <CalendarDays aria-hidden="true" />
+                        <div>
+                            <h3>Data en tijden</h3>
+                            <p>Plan één, twee of drie trainingsdagen met compacte velden.</p>
+                        </div>
+                    </div>
+                    <div className="training-form__schedule-grid">
                 <div className="training-form__field training-form__field--third training-form__field--schedule">
                     <label htmlFor="courseDate">
                         <CalendarDays aria-hidden="true" />
@@ -499,6 +523,18 @@ function TrainingForm({
                     </>
                 )}
 
+                    </div>
+                </section>
+
+                <section className="training-form__block training-form__block--location">
+                    <div className="training-form__block-header">
+                        <Building2 aria-hidden="true" />
+                        <div>
+                            <h3>Locatie en bedrijf</h3>
+                            <p>Koppel de training aan de juiste locatie en organisatie.</p>
+                        </div>
+                    </div>
+                    <div className="training-form__block-grid training-form__block-grid--two">
                 <LocationSearchSelect
                     className="training-form__field--half"
                     locations={locations}
@@ -594,6 +630,18 @@ function TrainingForm({
                 </div>
                 )}
 
+                    </div>
+                </section>
+
+                <section className="training-form__block training-form__block--evaluation">
+                    <div className="training-form__block-header">
+                        <ShieldCheck aria-hidden="true" />
+                        <div>
+                            <h3>Evaluatie</h3>
+                            <p>Kies wanneer deelnemers de evaluatie ontvangen.</p>
+                        </div>
+                    </div>
+                    <div className="training-form__block-grid">
                 <div className="training-form__field training-form__field--half">
                     <label htmlFor="evaluationDeliveryPreference">
                         <ShieldCheck aria-hidden="true" />
@@ -614,6 +662,38 @@ function TrainingForm({
                         Bepaal hoe deelnemers de evaluatie ontvangen na deze training.
                     </small>
                 </div>
+
+                    </div>
+                </section>
+
+                <section className="training-form__block training-form__block--certification">
+                    <div className="training-form__block-header">
+                        <Award aria-hidden="true" />
+                        <div>
+                            <h3>Certificering</h3>
+                            <p>Kies NIBHV of eigen certificering en bepaal de onderdelen.</p>
+                        </div>
+                    </div>
+                    <div className="training-form__block-grid">
+                        <div className="training-form__field">
+                            <label htmlFor="certificationProvider">
+                                <Award aria-hidden="true" />
+                                Certificaat
+                            </label>
+                            <select
+                                id="certificationProvider"
+                                name="certificationProvider"
+                                value={formData.certificationProvider}
+                                onChange={handleChange}
+                                disabled={loading}
+                            >
+                                <option value="NIBHV">NIBHV</option>
+                                <option value="INTERNAL">Eigen certificering</option>
+                            </select>
+                            <small className="training-form__hint">
+                                Bij NIBHV kan later per cursist het certificaat worden toegevoegd en gedownload.
+                            </small>
+                        </div>
 
                 {formData.category === "BHV" && (
                     <>
@@ -674,6 +754,8 @@ function TrainingForm({
                 </div>
                     </>
                 )}
+                    </div>
+                </section>
 
                 {mode === "edit" && (
                     <div className="training-form__field training-form__field--checkbox">

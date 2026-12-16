@@ -278,6 +278,7 @@ export function buildCreateTrainingPayload(formData) {
         locationId: toNullableNumber(formData.locationId),
         companyId: toNullableNumber(formData.companyId),
         trainerId: toNullableNumber(formData.trainerId),
+        certificationProvider: formData.certificationProvider || "INTERNAL",
         evaluationDeliveryPreference: formData.evaluationDeliveryPreference || "AFTER_EMAIL",
 
         competencyFirstAidEmergency: hasBhvCompetencies && Boolean(formData.competencyFirstAidEmergency),
@@ -303,6 +304,7 @@ export function buildUpdateTrainingPayload(formData) {
         locationId: toNullableNumber(formData.locationId),
         companyId: toNullableNumber(formData.companyId),
         trainerId: toNullableNumber(formData.trainerId),
+        certificationProvider: formData.certificationProvider || "INTERNAL",
         evaluationDeliveryPreference: formData.evaluationDeliveryPreference || "AFTER_EMAIL",
 
         competencyFirstAidEmergency: hasBhvCompetencies && Boolean(formData.competencyFirstAidEmergency),
