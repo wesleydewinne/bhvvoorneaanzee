@@ -10,6 +10,7 @@ import ActionSection from "@/shared/components/sections/actionSection/ActionSect
 import AboutTrainerSection from "@/shared/components/sections/aboutTrainerSection/AboutTrainerSection.jsx";
 import RegionSection from "@/shared/components/sections/regionSection/RegionSection.jsx";
 import FaqSection from "@/shared/components/sections/faqSection/FaqSection.jsx";
+import ReviewSection from "@/features/reviews/components/ReviewSection.jsx";
 
 function getHomepageCardButtonText(categoryId) {
     switch (categoryId) {
@@ -70,6 +71,8 @@ function HomePageDeferredSections() {
                 photoSrc={wesleyTrainingPhoto}
                 photoAlt="Wesley geeft BHV training"
             />
+
+            <ReviewSection />
 
             <BadgeCarousel />
 
